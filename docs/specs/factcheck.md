@@ -553,3 +553,120 @@
 | 33 | 咖啡因耐受與戒斷 | 正確 |
 | 34 | 短暫午睡 | 正確 |
 | 35 | 無法確認清單 | 無法確認 |
+| 36 | 腺苷在清醒時累積、睡眠時下降 | 過度簡化但可接受 |
+| 37 | 咖啡因阻斷腺苷受體，不減少腺苷 | 部分查證 |
+| 38 | 短暫午睡與睡眠壓力 | 「改善表現」正確，「降低睡眠壓力」查不到支持 |
+| 39 | 酒精經乙醛代謝，乙醛有毒並引起臉紅 | 正確 |
+| 40 | 睡眠不足影響判斷與決策 | 正確 |
+| 41 | 咖啡因與睡前時間 | 過度簡化但可接受 |
+| 42 | 食物延緩酒精吸收 | 正確 |
+| 43 | 重複用藥傷肝 | 正確（報告附註的「只有」已在同一次修改中更正） |
+
+---
+
+## 補查證：設計文件 12.3 節「發表前必查」
+
+查證日期：2026-11-29。對應設計文件 12.3 節的 1 到 7 與 13，編號 36 到 43 依序接在上表之後，內容與 `pending:n` 的對照寫在各條的第一行。12.3 節的 6 查成 42，13 查成 43。
+
+來源欄只列實際開啟並讀到內容的頁面。PubMed 頁面（要求啟用 cookie）與 NIH News in Health（回應 403）無法自動讀取，所以相關摘要改由 Europe PMC 公開 API 讀取，列出的是實際開啟的 API 網址；News in Health 的內容沒有讀到，不作為來源。
+
+### 36. 腺苷在清醒時累積、睡眠時下降（12.3 的 1，原 `pending:1`）
+
+**判定**：過度簡化但可接受。
+
+**查證結果**：Porkka-Heiskanen（1999）的摘要寫道，腺苷濃度在清醒時高於睡眠時，並在長時間清醒中累積，作者明確稱之為「我們的假說」。Basheer 等人（2004）的回顧結論是，資料顯示腺苷是「重要的內源性恆定睡眠因子」，很可能促成長時間清醒後的睏意，同時把基底前腦與 A1 受體列為機制，並把問題列為三個待回答的疑問。這說明方向有文獻支持，但屬於仍在研究中的假說，也不是睡眠壓力的唯一來源。
+
+**建議遊戲內寫法**：「腺苷是讓人想睡的因素之一，清醒越久累積越多，睡覺時會下降。」避免寫成「睡意就是腺苷」。遊戲裡的腺苷是擬人化的敵人，不是對機制的陳述，不需另標。
+
+**來源**：
+- Porkka-Heiskanen T, Adenosine in sleep and wakefulness（1999），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:10344585%20AND%20SRC:MED&resultType=core&format=json
+- Basheer R 等人，Adenosine and sleep-wake regulation（2004），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:15313333%20AND%20SRC:MED&resultType=core&format=json
+
+### 37. 咖啡因阻斷腺苷受體，不減少腺苷（12.3 的 2，原 `pending:2`）
+
+**判定**：部分查證。
+
+**查證結果**：「咖啡因阻斷腺苷受體」有直接支持。Urry 與 Landolt（2015）的摘要寫道，咖啡因阻斷腺苷受體，通常能減輕睡眠剝奪對警覺、警戒與注意力的影響，但「無法取代睡眠」，對高階認知功能的損害幾乎無效。「咖啡因擋住受體而不是移走腺苷」是這個機制的直接推論，Urry 與 Landolt 的摘要以及第 36 條的兩篇摘要都沒有反駁。尚未查到的是「咖啡因退去後，原本累積的睏意重新被感受到」這一句：這次讀到的來源沒有一篇直接寫出，NIH News in Health 可能有，但頁面讀不到。
+
+**建議遊戲內寫法**：可以寫「咖啡因擋住了腺苷的受體，睡眠不足還是要靠睡覺補。」不要寫「睏意被蓋住、退去後再回來」這類說法，也不要寫成確定的時間點或「突然」崩潰，這部分還沒有來源；「斷電：睏意一次全黏上來了」是 Boss 階段的比喻，不是衛教句，若要在手冊講退去的過程，需先查到直接來源。
+
+**來源**：
+- Urry E, Landolt HP, Adenosine, caffeine, and performance（2015），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:24549722%20AND%20SRC:MED&resultType=core&format=json
+
+### 38. 短暫午睡與睡眠壓力（12.3 的 3）
+
+**判定**：「改善認知表現」正確；「降低睡眠壓力」查不到支持。
+
+**查證結果**：Lovato 與 Lack（2010）的回顧指出，小睡能減少嗜睡並改善認知表現，5 到 15 分鐘的小睡幾乎立刻見效，效果維持 1 到 3 小時；超過 30 分鐘的小睡醒來時可能有短暫的睡眠慣性，之後的表現改善可持續更久；午後早段最有利。摘要還特別寫道，不含慢波的短暫小睡所帶來的明顯好處，「不是目前的恆定睡眠驅力理論（Process S）所預測的」。也就是說，把午睡的效益解釋為「降低睡眠壓力」並不被這篇支持，這正是設計文件預先寫好的退路。
+
+**建議遊戲內寫法**：維持現行的「短暫的午睡可以改善認知表現」（第 34 條），不要補「降低睡眠壓力」或「清掉腺苷」。午睡沙發讓腺苷回到原位是遊戲規則，不是衛教陳述。
+
+**來源**：
+- Lovato N, Lack L, The effects of napping on cognitive functioning（2010），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21075238%20AND%20SRC:MED&resultType=core&format=json
+
+### 39. 酒精經乙醛代謝，乙醛有毒並引起臉紅（12.3 的 4，原 `pending:4`）
+
+**判定**：正確。
+
+**查證結果**：美國 NIAAA 的頁面寫道，酒精代謝時，酒精脫氫酶（ADH）把酒精轉成乙醛，乙醛是「有毒的分子」；乙醛再由乙醛脫氫酶（ALDH）代謝成無毒的分子；乙醛代謝不夠有效時，會促使組織胺釋放，造成臉紅。該頁面沒有寫出「乙酸」這個名稱，所以遊戲文字只需寫到乙醛與「代謝成無毒物質」，不必點名乙酸，除非另外查到來源。「第二產線」代表第二段酵素，沒有與頁面衝突。
+
+**建議遊戲內寫法**：「酒精先被轉成乙醛，乙醛有毒，要靠第二道酵素繼續處理；處理不完，就會臉紅、覺得不舒服（例如噁心）。」`mod.alcohol_line` 與 `acetaldehyde` 標籤可由 `pending:4` 改為 39。
+
+**來源**：
+- NIAAA, Alcohol flush reaction: Does drinking alcohol make your face red?（2022 年 9 月更新）：https://niaaa.nih.gov/publications/alcohol-flush-reaction-does-drinking-alcohol-make-your-face-red
+
+### 40. 睡眠不足影響判斷與決策（12.3 的 5）
+
+**判定**：正確。
+
+**查證結果**：NHLBI 的睡眠剝奪頁面寫道，睡眠不足時「你可能難以做決定、解決問題、記東西、管理情緒與行為、因應變化」，另一句寫「睡眠也幫助你集中注意力、做決定、保持創造力」。頁面用的詞是 sleep deficiency（睡眠不足）。
+
+**建議遊戲內寫法**：現行的〈睡眠債〉頁第 1 句「睡眠不足會降低注意力與判斷力」（第 17 條）大致一致，不需修改；頁面用的是「做決定」，「判斷力」是意譯。
+
+**來源**：
+- NHLBI, Sleep Deprivation and Deficiency, Health Effects：https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects
+
+### 41. 咖啡因與睡前時間（12.3 的 7，補強第 26 條）
+
+**判定**：過度簡化但可接受。
+
+**查證結果**：Drake 等人（2013）是隨機、雙盲、安慰劑對照的拉丁方設計，12 位健康成人完成（6 女 6 男，19 到 48 歲），在習慣就寢前 0、3、6 小時各服 400 毫克咖啡因，與安慰劑相比；用監測器量到的總睡眠時間，三個時點都減少約 1.1 到 1.2 小時，「即使在 6 小時前，咖啡因仍使睡眠減少超過 1 小時」。睡眠日記只量到 41 分鐘，未達顯著（p = 0.08），代表受試者自己不一定察覺。研究支持的是「睡前至少約 6 小時內避免大量咖啡因」，並沒有「下午三點」這個時刻；三點是由 11 點就寢與 6 小時推出的近似，樣本小，劑量也高（400 毫克）；作者在討論段另有以下午 5 點為界的建議（二次審查讀到，本表未另列頁面），本條不採用這個時刻。
+
+**建議遊戲內寫法**：寫成「睡前 6 小時內少碰咖啡因」，並註明「一項研究用的是 400 毫克，劑量不低」。杯數的換算沒有核對到來源，不要寫。手冊〈咖啡因〉目前沒有三點的寫法，不需要改字；日後若要加，請用這個寫法。
+
+**來源**：
+- Drake C 等人，Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed（2013），PMC：https://pmc.ncbi.nlm.nih.gov/articles/PMC3805807
+
+### 42. 食物延緩酒精吸收（12.3 的 6）
+
+**判定**：正確。
+
+**查證結果**：Sedman 等人（1976）的摘要寫道，酒精與各種食物一起攝取，使血中酒精濃度曲線下面積減少、尖峰濃度降低、到達尖峰的時間延後。Holt（1981）的摘要寫道，酒精在胃裡吸收得慢，在小腸吸收得快，吸收速率取決於胃排空的速率；胃排空慢時，酒精吸收被延後，尖峰濃度降低。Horowitz 等人（1989）以 13 位志願者量測固體與液體餐的胃排空與酒精吸收，把兩者的關係當作研究對象。另有 Saldich 等人（2021）的研究量的是呼氣與經皮酒精而不是血中濃度，摘要寫「飲酒前進食使呼氣與經皮酒精濃度降低」，只能當作旁證，且樣本很小（二次審查讀到僅 2 位受試者）。
+
+需要注意兩點。其一，食物延緩與降低的是吸收的尖峰，不代表吃過東西就可以多喝；Sedman 等人的摘要另外提到，攝取碳水化合物或脂肪後，酒精的代謝速率反而降低。其二，食物種類（碳水、脂肪、蛋白質）是否有差別，這次讀到的來源沒有定論，教育網站的數字（例如「最多降一半」）沒有開啟原文，不採用。
+
+**目前遊戲的寫法**：「系烤前要不要先吃晚餐」的選項只描述空腹的後果（肝醣倉庫停止出貨，對應第 31 條），沒有寫「吃了會吸收得慢」，所以現行文字不需修改。手冊〈酒精代謝〉第 4 句「喝酒前先吃東西」有第 31 條支持。
+
+**建議遊戲內寫法**（若要補）：「胃裡有食物，酒精吸收會變慢，血中酒精的尖峰比較低；吃過東西也不代表可以多喝，喝多還是會醉。」
+
+**來源**：
+- Sedman AJ 等人，Food effects on absorption and metabolism of alcohol（1976），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:979272%20AND%20SRC:MED&resultType=core&format=json
+- Holt S，Observations on the relation between alcohol absorption and the rate of gastric emptying（1981），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:7459787%20AND%20SRC:MED&resultType=core&format=json
+- Horowitz M 等人，Relationships between gastric emptying of solid and caloric liquid meals and alcohol absorption（1989），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:2764113%20AND%20SRC:MED&resultType=core&format=json
+- Saldich EB 等人，Effects of stomach content on the breath-transdermal alcohol concentration relationship（2021），PMC：https://pmc.ncbi.nlm.nih.gov/articles/PMC8848829
+
+### 43. 重複用藥傷肝（12.3 的 13）
+
+**判定**：正確，但報告附註的一句話需要修正。
+
+**查證結果**：美國 FDA 的消費者頁面（2024 年 2 月更新）寫道，成人乙醯胺酚的建議上限是「你所服用的所有藥品合計」每天 4,000 毫克，不要同時服用一種以上含乙醯胺酚的非處方藥，過量會造成嚴重肝損傷，症狀可能包括黃疸，嚴重時需要肝臟移植，也可能致死；有肝病史或每天喝三杯以上酒精飲料的人，應先問醫療人員。頁面開頭的例子就是咳嗽感冒藥加上頭痛用的乙醯胺酚錠。台灣食藥署《藥物食品安全週報》第 1003 期（2024 年 12 月 6 日）寫道，止痛藥與感冒藥含有乙醯胺酚，部分止咳藥與鼻炎藥也會添加，未經藥師或醫師指示不可重複使用，以免乙醯胺酚過量傷肝。衛福部 2014 年的頁面引述藥品標示「不可同時服用本品與其它含有 acetaminophen 的藥品」，也說服藥時不應飲酒。兩份台灣來源都沒有寫每日劑量的數字。
+
+**需要修正**：報告文件的附註 `report.doc.liver_note`（`content/strings/zh-TW.json`）寫「真正與肝損傷有關的只有重複用藥」。「只有」不成立：上述 FDA 頁面本身就把飲酒與肝病史列為風險因素，遊戲裡的肝臟規則也是由酒精推動；Myers 等人（2008）的摘要背景一句也把飲酒與既有肝病列為乙醯胺酚肝毒性的可能風險因素。這句附註在 `fact` 欄位標 `general`，所以沒有被查證擋下。
+
+**建議遊戲內寫法**：附註改成「肝臟罷工是遊戲的簡化設定。現實中重複用藥也會傷肝：許多感冒藥與止痛藥含相同成分，用藥請看成分，有疑問請問藥師。」遊戲內不要寫每日毫克數，因為台灣來源沒有給數字，美國的 4,000 毫克不一定適用於台灣的藥品標示。
+
+**來源**：
+- FDA, Don't Overuse Acetaminophen（2024 年 2 月更新，原網址轉址）：https://www.fda.gov/consumers/consumer-updates/dont-overuse-acetaminophen
+- 衛生福利部食品藥物管理署，藥物食品安全週報第 1003 期（2024/12/06）：https://www.fda.gov.tw/TC/PublishOtherEpaperContent.aspx?id=1538&tid=4980
+- 衛生福利部，含 acetaminophen 複方藥品的建議（2014）：https://www.mohw.gov.tw/cp-16-22349-1.html
+- Myers RP 等人，Impact of liver disease, alcohol abuse, and unintentional ingestions on the outcomes of acetaminophen overdose（2008），Europe PMC：https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:18486561%20AND%20SRC:MED&resultType=core&format=json
