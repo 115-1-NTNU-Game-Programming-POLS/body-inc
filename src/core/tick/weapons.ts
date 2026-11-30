@@ -8,7 +8,7 @@ import { circleCentre, inCircle, isMarked, lineCrosses } from '../combat/highlig
 import { swingBox } from '../combat/folder.ts';
 import { UNLOAD, unloadAge, unloadBox } from '../combat/unload.ts';
 import { circleTouchesBox } from '../combat/hazards.ts';
-import { tileBox } from '../rooms/boxes.ts';
+import { tileBox, withBoxes } from '../rooms/boxes.ts';
 import { isOrder } from '../stomach/orders.ts';
 import { CHUNK, chunksUnder, withoutChunks } from '../stomach/chunks.ts';
 import { cooldownTicks, coolingLeft, startCooling } from '../rooms/cooling.ts';
@@ -28,9 +28,9 @@ const STAPLE_HALF = 2;
  * flight run in that order; `hitEnemy` and its helpers are the closures they share.
  */
 export function stepWeapons(t: Tick): void {
-  const { state, events, now, stepped: s, perks, enemies, zones, unload, grid, projectiles } = t;
+  const { state, events, now, stepped: s, perks, enemies, zones, unload, projectiles } = t;
   const room = state.room;
-  let { op, bind, boxes, switches, cooling, dissolved } = t;
+  let { op, bind, boxes, switches, cooling, dissolved, grid } = t;
   let roomNow = t.room;
   const byId = (): EnemyState[] => enemiesById(t);
 
@@ -83,6 +83,8 @@ export function stepWeapons(t: Tick): void {
     if (sent.length > 0) {
       const gone = new Set(sent.map((b) => b.id));
       boxes = boxes.filter((b) => !gone.has(b.id));
+      // The returned orders stop being solid at once, for the acid, the staples and the shots after this.
+      grid = withBoxes(room.grid, boxes);
       for (const b of sent) events.push({ type: 'orderReturned', object: b.id, col: b.col, row: b.row });
     }
     // Alcohol crates in reach take the grey stamp like any immune object; one note for the dock.
@@ -286,6 +288,7 @@ export function stepWeapons(t: Tick): void {
   t.op = op;
   t.bind = bind;
   t.boxes = boxes;
+  t.grid = grid;
   t.switches = switches;
   t.cooling = cooling;
   t.dissolved = dissolved;

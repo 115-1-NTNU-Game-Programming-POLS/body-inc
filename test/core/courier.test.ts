@@ -350,6 +350,28 @@ describe('sending an order back with the stamp', () => {
     expect(r.state.boxes).toEqual([]);
   });
 
+  it('lets a staple cross the tile of an order that the same stamp has just returned (#113)', () => {
+    const g = game(room([], [], OP), { gauge: STAMP.gaugeMax });
+    const s: GameState = { ...g, boxes: [newOrder(0, near)] };
+    const landed = firstTick(run(s, STAMP.startupTicks + 4, stamp), 'stampLanded');
+    const before = run(s, landed, stamp);
+    // One step short of the order's tile, so the landing tick carries it into the tile the order held.
+    const staple = { id: 900, x: near.col * TILE - 2, y: (near.row + 0.5) * TILE, vx: 4, vy: 0, ticksLeft: 10 };
+    const r = step({ ...before.state, projectiles: [staple] }, NO_INPUT);
+    expect(r.events.map((e) => e.type)).toEqual(expect.arrayContaining(['stampLanded', 'orderReturned']));
+    expect(r.state.boxes).toEqual([]);
+    expect(r.state.projectiles.map((p) => p.id)).toEqual([900]);
+  });
+
+  it('still stops a staple at an order that is not sent back', () => {
+    const g = game(room([], [], OP), { gauge: STAMP.gaugeMax });
+    const s: GameState = { ...g, boxes: [newOrder(0, near)] };
+    const staple = { id: 900, x: near.col * TILE - 2, y: (near.row + 0.5) * TILE, vx: 4, vy: 0, ticksLeft: 10 };
+    const r = step({ ...s, projectiles: [staple] }, NO_INPUT);
+    expect(r.state.boxes).toHaveLength(1);
+    expect(r.state.projectiles).toEqual([]);
+  });
+
   it('closes the courier\'s case with the same stamp when he stands in reach', () => {
     const g = game(room([courier(10, { x: 200, y: 192 })], [], OP), { gauge: STAMP.gaugeMax });
     const r = run({ ...g, boxes: [newOrder(0, near)] }, STAMP.startupTicks + 4, stamp);
