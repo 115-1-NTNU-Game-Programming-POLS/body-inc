@@ -2,7 +2,7 @@ dialogueId,order,speaker,expression,text,condition,effect,next,fact
 prologue.interview,1,narrator,normal,【公文】大二下學期倒閉調查報告。事故經過：宿主（{host}）期末考當天睡過頭，發燒請假。,,,,
 prologue.interview,2,narrator,normal,主任委員肝照例缺席，書面意見：「我沒事。」右下角蓋著紅色印章：「營運長：從缺」。,,,,
 prologue.interview,3,narrator,normal,【徵才】人體股份有限公司誠徵營運長。工作內容：讓宿主撐到期末考。工時：責任制（24 小時）。待遇：以葡萄糖支付，面議。,,,,
-prologue.interview,4,brain,normal,請坐。第一個問題：宿主為了搶課守到凌晨一點，明天還有早八。你會怎麼做？,,,,
+prologue.interview,4,brain,normal,請坐。我是大腦，這家公司的董事長。第一個問題：宿主為了搶課守到凌晨一點，明天還有早八。你會怎麼做？,,,,
 prologue.interview,5,operator,,讓他先睡，課明天再說。,,,7,
 prologue.interview,6,operator,,陪他守到選上為止。,,,8,
 prologue.interview,7,brain,normal,穩健。董事會喜歡穩健的人。,,,9,

@@ -21,7 +21,7 @@ describe('what the player is told about the sleep archive', () => {
   it('names the pile, what it became and the rate, and warns that the rest keeps only half', () => {
     const lines = summaryOf(PAPER, 25, true);
     const line = lines.find((l) => l.startsWith('睡眠歸檔'));
-    expect(line).toMatch(/^睡眠歸檔：暫存的 \d+\.\d 點，歸入學業進度 \d+\.\d 點（歸檔率 86%）$/);
+    expect(line).toMatch(/^睡眠歸檔：今天讀的要睡過才算數，暫存 \d+\.\d 點，歸入學業進度 \d+\.\d 點（歸檔率 86%）$/);
     expect(lines).toContain(str('semester.sum.archive.half'));
     expect(fillStr('semester.sum.archive', { staged: '1.0', archived: '0.9', rate: 86 })).toContain('86%');
   });
