@@ -164,8 +164,8 @@ describe('the highlighter in the liver patrol (design doc 8.6)', () => {
 describe('the report card of a reading', () => {
   it('reads against the red line, in the band the elevator would light it at, titled by what read it', () => {
     const at = (load: number, by: 'checkup' | 'blood_test' = 'blood_test') => readingPrompt({ load, by });
-    expect(at(12.4).title).toBe('抽血結果：肝的負荷 12（紅線 85）');
-    expect(at(20, 'checkup').title).toBe('開學健檢：肝的負荷 20（紅線 85）');
+    expect(at(12.4).title).toBe('抽血結果：肝的負荷 12／100（到 85 就是紅線）');
+    expect(at(20, 'checkup').title).toBe('開學健檢：肝的負荷 20／100（到 85 就是紅線）');
     expect(at(39.9).caption).toContain('在正常範圍');
     expect(at(40).caption).toContain('有點高');
     expect(at(60).caption).toContain('很高');
@@ -178,8 +178,8 @@ describe('the report card of a reading', () => {
 describe('the latest reading kept on screen (design doc 8.6)', () => {
   it('names the day and what read it, for every reader, and is absent before the first', () => {
     expect(latestReading(undefined)).toBeUndefined();
-    expect(latestReading({ day: 1, by: 'checkup', load: 0 })).toBe('最近讀數（第 1 天，開學健檢）：肝的負荷 0（紅線 85）');
-    expect(latestReading({ day: 4, by: 'blood_test', load: 33.6 })).toBe('最近讀數（第 4 天，抽血）：肝的負荷 34（紅線 85）');
-    expect(latestReading({ day: 6, by: 'highlighter', load: 61 })).toBe('最近讀數（第 6 天，螢光筆巡視）：肝的負荷 61（紅線 85）');
+    expect(latestReading({ day: 1, by: 'checkup', load: 0 })).toBe('最近讀數（第 1 天，開學健檢）：肝的負荷 0／100（到 85 就是紅線）');
+    expect(latestReading({ day: 4, by: 'blood_test', load: 33.6 })).toBe('最近讀數（第 4 天，抽血）：肝的負荷 34／100（到 85 就是紅線）');
+    expect(latestReading({ day: 6, by: 'highlighter', load: 61 })).toBe('最近讀數（第 6 天，螢光筆巡視）：肝的負荷 61／100（到 85 就是紅線）');
   });
 });

@@ -211,7 +211,7 @@ describe('feedback table', () => {
 
   it('fills note placeholders from the event', () => {
     const e = { type: 'immuneBounce', target: 1, enemy: 'alcohol_barrel', solution: 'conveyor' } as const;
-    expect(noteText('solution.{solution}', e, STRINGS)).toBe('非本部門權限：請送產線');
+    expect(noteText('solution.{solution}', e, STRINGS)).toBe('非本部門權限：只能等產線處理');
     expect(noteText('solution.{solution}', { ...e, solution: 'nobody' }, STRINGS)).toBeUndefined();
   });
 });
