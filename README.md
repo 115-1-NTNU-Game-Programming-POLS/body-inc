@@ -2,11 +2,17 @@
 
 <img src="assets/brand/logo-lockup.png" alt="人體股份有限公司 Body Inc. 標誌" width="600">
 
-國立臺灣師範大學「遊戲程式設計」（115-1）第七組的期末專題。玩家扮演資工系大二生小晨身體裡的營運長，走進各器官的世界探索、解謎並以文具進行輕戰鬥，對抗名為「速效顧問集團」的壞習慣，讓小晨撐到期末考。每個器官世界的核心機制就是該器官的生理知識，以職場諷刺的笑點包裝衛教，目標玩家是大學生。遊戲以 Phaser 3 開發，地圖以 Tiled 編輯。
+國立臺灣師範大學「遊戲程式設計」（115-1）第七組的期末專題。玩家扮演資工系大三生小晨身體裡的營運長，走進各器官的世界探索、解謎並以文具進行輕戰鬥，對抗名為「速效顧問集團」的壞習慣，讓小晨撐到期末考。每個器官世界的核心機制就是該器官的生理知識，以職場諷刺的笑點包裝衛教，目標玩家是大學生。遊戲以 Phaser 3 開發，地圖以 Tiled 編輯。
 
 2026-10-23 起，設計由管理模擬（拖曳血球代幣調度部門）轉為俯視角探索冒險，設計文件已改為第二版；`sim/` 裡的代幣模型與 `docs/specs/` 的部分內容屬於舊設計，哪些部分仍可沿用見設計文件第 17 節。
 
-遊戲可以線上試玩：https://115-1-ntnu-game-programming-pols.github.io/body-inc/ ，每次合併到 `main` 並通過檢查後自動部署。目前從標題畫面的新遊戲開始，序章、大腦章、胃章、期中考與肝臟章依序銜接，另有十天的學期模式（含大腦與肝臟的巡視房間、證據牆與結算報告）、音樂與音效、字幕與輔助選項。房間與角色多半還是灰盒佔位美術。架構見 `docs/architecture.md`，施工規劃與進度紀錄見 `docs/build-plan.md`。
+遊戲可以線上試玩：https://115-1-ntnu-game-programming-pols.github.io/body-inc/ ，每次合併到 `main` 並通過檢查後自動部署。目前從標題畫面的新遊戲開始，序章、大腦章、胃章、期中考與肝臟章依序銜接，另有十天的學期模式（含大腦與肝臟的巡視房間、證據牆與結算報告）、音樂與音效、字幕與輔助選項。房間與角色多半還是灰盒佔位美術。設計文件規劃的免疫章、腸道章與終章不在這次發表範圍（見設計文件 14.1 節）。架構見 `docs/architecture.md`，施工規劃與進度紀錄見 `docs/build-plan.md`。
+
+## 怎麼玩
+
+用鍵盤與滑鼠。WASD 移動，J 或滑鼠左鍵用釘書機攻擊（按住連射），空白鍵或 K 閃身，E 或 Enter 與人對話、撿東西，R 或滑鼠中鍵用駁回印章，F 或滾輪換文具，L 或滑鼠右鍵用夥伴技能（只有大腦章的董事長畫大餅與胃章的物流主任強制卸貨，其他章按了沒有作用），Tab 開員工手冊，Esc 暫停。進度存在這台瀏覽器裡，換瀏覽器或清除網站資料就不見。遊戲裡的名詞：營運長是玩家；幹勁是營運長的生命，畫面上以愛心表示；駁回量表充滿後可以用駁回印章；打卡機是存檔點；彈性工時是 Esc 選單裡的輔助選項。
+
+標題畫面另有不顯示在選單上的展示快捷鍵，一律進發表模式：F2 大腦章晚上 8 點的開放辦公區，F3 大腦章卡費因 Boss 斷電的瞬間，F4 肝臟章開場，F9 學期模式的示範存檔，F10 預先產生的倒閉調查報告。回到標題畫面即還原。
 
 ## 資料夾內容
 
@@ -59,7 +65,7 @@ node tools/maps/make-room-template.ts   # 重新產生給內容組複製的房�
 
 程式分成規則層 `src/core/`（純 TypeScript，可在 Node 執行，不得引用 Phaser 或瀏覽器）、轉接層 `src/app/` 與畫面層 `src/view/`，規則見 `docs/architecture.md`。違反分層的程式碼會讓 `npm run typecheck` 或 `npm run check` 失敗。合併到 `main` 時，GitHub Actions 會跑同一套檢查與美術檢查，通過後部署到 GitHub Pages。
 
-標題畫面的「學期模式（原型）」可以直接玩十天的學期：早晨規劃、事件、電梯選層、夜間結算，到期中與期末考結果為止。大腦與肝臟兩層的巡視在房間裡玩（房間由 `tools/maps/make-patrol.ts` 產生，放在 `public/assets/maps/patrol-brain/` 與 `patrol-liver/`），評等看房間裡的目標與受擊；其餘樓層還沒有房間，評等由抽象的技術值抽出。巡視中按 Esc 等於放棄，算巡視失敗，不會減負荷也拿不到福利卡；評等過的巡視讓人從福利卡挑一張，留到學期結束。結算報告前會先走一趟證據牆（`public/assets/maps/wall/`），打完一個及格的學期後另有年終檢討牆。每天早上會存檔，標題畫面的「繼續學期」從最後一個早晨接著玩。打完第一個學期（教學學期）之後，新學期會先進選課畫面，從開放的五張課程卡選 4 到 6 張，學分合計影響期中期末門檻與學期評價。發表用的示範存檔（教學學期第 4 天早上）在標題畫面按 F9 載入，同時開啟發表模式（文字 1.25 倍、選項標 A、B、C 方便台下舉手），回到標題畫面即還原。夜裡被送急診時，日結算後會接著顯示停業整頓通知或倒閉調查報告（公文版面，可翻頁，並解鎖對應的手冊頁）。開發版可用 `?seed=1&bbq=2,3,4` 指定種子與聚餐日，不必碰運氣就能玩到急診。規則層的入口是 `src/core/semester/interactive.ts` 的 `advanceDay`，它與 `sim/semester.ts` 的模擬走同一套 `playDay`。
+標題畫面的「學期模式（十天一局）」可以直接玩十天的學期：早晨規劃、事件、電梯選層、夜間結算，到期中與期末考結果為止。大腦與肝臟兩層的巡視在房間裡玩（房間由 `tools/maps/make-patrol.ts` 產生，放在 `public/assets/maps/patrol-brain/` 與 `patrol-liver/`），評等看房間裡的目標與受擊；其餘樓層還沒有房間，評等由抽象的技術值抽出。巡視中按 Esc 等於放棄，算巡視失敗，不會減負荷也拿不到福利卡；評等過的巡視讓人從福利卡挑一張，留到學期結束。結算報告前會先走一趟證據牆（`public/assets/maps/wall/`），打完一個及格的學期後另有年終檢討牆。每天早上會存檔，標題畫面的「繼續學期」從最後一個早晨接著玩。打完第一個學期（教學學期）之後，新學期會先進選課畫面，從開放的五張課程卡選 4 到 6 張，學分合計影響期中期末門檻與學期評價。發表用的示範存檔（教學學期第 4 天早上）在標題畫面按 F9 載入，同時開啟發表模式（文字 1.25 倍、選項標 A、B、C 方便台下舉手），回到標題畫面即還原。夜裡被送急診時，日結算後會接著顯示停業整頓通知或倒閉調查報告（公文版面，可翻頁，並解鎖對應的手冊頁）。開發版可用 `?seed=1&bbq=2,3,4` 指定種子與聚餐日，不必碰運氣就能玩到急診。規則層的入口是 `src/core/semester/interactive.ts` 的 `advanceDay`，它與 `sim/semester.ts` 的模擬走同一套 `playDay`。
 
 畫面上的文字一律用 `src/view/text/fonts.ts` 的 `addText` 建立，中文字串放在 `content/strings/zh-TW.json`。Boot 會等字型載入完遊戲可能用到的每個字才開始；開發版遇到字表外的字或字型還沒載完就建立文字，會直接報錯。要模擬網路慢的冷啟動，在網址加上 `?fontDelay=4000`。字型是自架的子集（`public/assets/fonts/`，由 `python tools/fonts/build_fonts.py` 產生，需要 `pip install fonttools brotli`），只收錄這些字；內容用了子集裡沒有的字時，`npm run check` 會報錯，重新產生字型即可。玩家取的宿主名字若有字表外的常用字，遊戲會在當下載入對應的小切片。冷啟動的量測方法與結果見 `docs/perf/cold-start.md`。
 
@@ -119,7 +125,7 @@ python docs/site/build.py
 
 ## 音樂與音效
 
-遊戲的音效由程式在執行時合成，配方在 `content/audio.json`，沒有音效檔；每個聲音用在哪裡、字幕怎麼對應、響度怎麼校準，見 `docs/audio/cues.md`。音樂是下列七首 Kevin MacLeod 的作品，依 Creative Commons Attribution 4.0 授權使用（https://creativecommons.org/licenses/by/4.0/）。檔案經過下列更動：轉成 MP3 並正規化到 -18 LUFS；Lobby Time、Comfortable Mystery 和 Local Forecast - Elevator 為了壓進每首 1.5 MB 的上限，另外降成單聲道並使用較低的位元率（48 至 56 kbps），音質比原曲差。旋律與編曲沒有更動。逐首的原檔出處與更動記在 `docs/art/asset-license.csv`。
+遊戲的音效由程式在執行時合成，配方在 `content/audio.json`，沒有音效檔；每個聲音用在哪裡、字幕怎麼對應、響度怎麼校準，見 `docs/audio/cues.md`。音樂是下列十二首 Kevin MacLeod 的作品，依 Creative Commons Attribution 4.0 授權使用（https://creativecommons.org/licenses/by/4.0/）。檔案經過下列更動：轉成 MP3 並正規化到 -18 LUFS；Lobby Time、Comfortable Mystery、Local Forecast - Elevator、Zazie、I Can Feel it Coming、Raving Energy (faster)、Bet You Can 和 Dreamer 為了壓進每首 1.5 MB 的上限，另外降成單聲道並使用較低的位元率（48 至 56 kbps），音質比原曲差。旋律與編曲沒有更動。逐首的原檔出處與更動記在 `docs/art/asset-license.csv`。
 
 - Lobby Time Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
 - Comfortable Mystery Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/

@@ -2,7 +2,7 @@
 
 這份文件記錄遊戲裡每一個聲音在哪裡響、怎麼來的，以及怎麼量過響度。設計文件 5.7 與美術指南第 10 節規定了聲音的語氣和預警字幕，這裡只列實作的對應。聲音沒有自己的規則：什麼事件放什麼聲音寫在 `content/feedback.json` 的 `sound` 欄位，聲音本身和音樂寫在 `content/audio.json`，`tools/check-content.ts` 會檢查兩邊對得上。
 
-音效不是檔案。每個音效是 `content/audio.json` 裡的一份配方（cue），由幾個音（tone，有音高的波形）和噪音（noise，帶濾波的白噪音）疊成，播放時由 `src/app/sound.ts` 用 Web Audio 即時合成，所以不佔下載量，也沒有授權問題。音樂才是檔案，共七首，都是 Kevin MacLeod 的 CC BY 4.0 作品，放在 `public/assets/audio/music/`。issue #13 原本只要求找音效檔和寫這份 cue 表，不含接線；音效系統因此改走合成，找檔案的部分只剩音樂。
+音效不是檔案。每個音效是 `content/audio.json` 裡的一份配方（cue），由幾個音（tone，有音高的波形）和噪音（noise，帶濾波的白噪音）疊成，播放時由 `src/app/sound.ts` 用 Web Audio 即時合成，所以不佔下載量，也沒有授權問題。音樂才是檔案，共十二首，都是 Kevin MacLeod 的 CC BY 4.0 作品，放在 `public/assets/audio/music/`。issue #13 原本只要求找音效檔和寫這份 cue 表，不含接線；音效系統因此改走合成，找檔案的部分只剩音樂。
 
 ## 音樂
 
@@ -25,7 +25,7 @@
 
 敬酒部長的節拍。`Bet You Can` 是 92 BPM，一拍 0.652 秒。`content/bosses/toast.json` 三輪的 `beatSeconds` 是 1.6、1.3、1.0 秒，換算成拍數是 2.45、2.0、1.53：第二輪剛好是兩拍，第一輪和第三輪各與 2.5 拍（1.630 秒）、1.5 拍（0.978 秒）差約 2%。所以三輪一輪比一輪快半拍，聽起來是越唱越趕，但還沒有精確對上，第一輪每句差約 30 毫秒會累積。就算把數值改成 1.630、1.304、0.978，歌也不是從戰鬥開始那一刻起算（曲子在進房間時就開始播），所以只能對上速度、對不上拍點，這件事留給有試玩回饋時再決定要不要改（#120）。`boss-caffeine` 和 `boss-snack` 沒有這類要求。
 
-出處和授權的逐首紀錄在 `docs/art/asset-license.csv`，標示文字依 incompetech 的要求寫成「曲名 Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/」。標題畫面底部有一行鳴謝，寫明作者、授權、更動方式和倉庫網址（倉庫是公開的），`README.md` 有逐首的完整名單。這是 CC BY 4.0 允許的「以連結指向完整資訊」的做法；若要在遊戲內列出七首曲名，需要另做一個鳴謝畫面。
+出處和授權的逐首紀錄在 `docs/art/asset-license.csv`，標示文字依 incompetech 的要求寫成「曲名 Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 https://creativecommons.org/licenses/by/4.0/」。標題畫面底部有一行鳴謝，寫明作者、授權、更動方式和倉庫網址（倉庫是公開的），`README.md` 有逐首的完整名單。這是 CC BY 4.0 允許的「以連結指向完整資訊」的做法；若要在遊戲內列出十二首曲名，需要另做一個鳴謝畫面。
 
 原始 MP3 不放進版本庫。重建的方式是依 `content/audio.json` 每首的 `sourceUrl` 下載到一個資料夾，再執行 `node tools/audio/build-music.ts <資料夾>`，它會用 ffmpeg 做兩段式 loudnorm 到 -18 LUFS（真峰值 -1.5 dB），並在單聲道與立體聲的位元率階梯中挑出 1.45 MB 以內最高的一檔。`node tools/audio/build-music.ts --verify` 會重新量已建好的檔案，響度要在目標的 1 LUFS 內、大小不超過 1,500,000 位元組。需要先安裝 ffmpeg。
 
