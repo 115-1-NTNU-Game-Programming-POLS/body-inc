@@ -79,6 +79,10 @@ export function stepHits(t: Tick): void {
   const speedUp = (): void => {
     if (perks.parryBoost) boostUntil = now + PARRY_BOOST.ticks;
   };
+  const parried = (): void => {
+    op = charge(op, GAUGE.parry, state.p, events);
+    speedUp();
+  };
 
   for (const e of byId()) {
     if (!isMelee(e) || e.phase !== 'strike' || e.strikeSpent || isBound(e) || !overlaps(strikeBox(e), hurt)) continue;
@@ -88,10 +92,7 @@ export function stepHits(t: Tick): void {
       // The stunned enemy wakes into the last tick of its recovery, so the stun is the whole pause.
       const stunned = c === 'parry' ? { frozen: FOLDER.parryStunTicks, phase: 'recover' as const, phaseTicks: recoverTicksOf(e) - 1 } : {};
       enemies.set(e.id, { ...e, strikeSpent: true, ...stunned });
-      if (c === 'parry') {
-        op = charge(op, GAUGE.parry, state.p, events);
-        speedUp();
-      }
+      if (c === 'parry') parried();
       continue;
     }
     const halves = e.archetype === 'manager' ? MANAGER.damageHalves : SALESMAN.damageHalves;
@@ -102,8 +103,7 @@ export function stepHits(t: Tick): void {
   // sends him off, which closes his case. A wave still in the air after he has gone is refused all the same.
   const refuse = (owner: number, parry: boolean): void => {
     events.push({ type: 'refused', source: owner, parry });
-    if (parry) op = charge(op, GAUGE.parry, state.p, events);
-    if (parry) speedUp();
+    if (parry) parried();
     const kid = enemies.get(owner);
     if (!kid || kid.archetype !== 'cheers' || kid.phase === 'closed') return;
     const hp = kid.hp - 1;
@@ -165,8 +165,7 @@ export function stepHits(t: Tick): void {
       if (c) {
         events.push({ type: c === 'parry' ? 'parry' : 'blocked', source: sh.owner, kind: 'shot' });
         if (c === 'parry') {
-          op = charge(op, GAUGE.parry, state.p, events);
-          speedUp();
+          parried();
           // Back at the thrower; if it is gone, back the way it came.
           const owner = enemies.get(sh.owner);
           const toOwner = owner ? unit({ x: owner.x - sh.x, y: owner.y - 8 - sh.y }) : { x: 0, y: 0 };
