@@ -88,6 +88,8 @@ export function stepWeapons(t: Tick): void {
       for (const b of sent) events.push({ type: 'orderReturned', object: b.id, col: b.col, row: b.row });
     }
     // Alcohol crates in reach take the grey stamp like any immune object; one note for the dock.
+    // Each weapon tests its own shape against the crate tiles: the stamp the distance to the tile
+    // centre, the folder's swing a box overlap, the highlighter's line a crossing, a staple the tile it flies in.
     const f = state.factory;
     if (f && crateTiles(room, f.waiting).some((t) => Math.hypot((t.col + 0.5) * TILE - op.x, (t.row + 0.5) * TILE - op.y) <= STAMP.radiusPx)) {
       events.push({ type: 'stampVoid', target: linesOf(room).receiving!.id, enemy: ALCOHOL_CRATE, solution: f.solution });
