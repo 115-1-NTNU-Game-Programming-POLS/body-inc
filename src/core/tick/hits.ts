@@ -66,6 +66,8 @@ export function stepHits(t: Tick): void {
     events.push(examining ? { type: 'examHit', source, cause } : { type: 'heartLost', halves: paid.cost, cause });
     return 'hit';
   };
+  // Within a tick enemies are only added, never removed, and a shot's or area's owner stays among them,
+  // so the fallback is a guard that no characterization scenario reaches.
   const typeOf = (id: number) => enemies.get(id)?.type ?? 'unknown';
 
   // The guard faces the way the operator aims. A strike or shot that comes from inside its 120
