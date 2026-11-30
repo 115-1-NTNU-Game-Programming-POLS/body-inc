@@ -50,6 +50,8 @@ export function stepHits(t: Tick): void {
       }
       return 'dodged';
     }
+    // A landed hit goes through hurtOperator, which sets invulnUntil, so isInvincible already refuses a second hit
+    // of the same tick. freeze > 0 is the explicit guard for that rule, kept for a hit that might skip hurtOperator.
     if (isInvincible(op, now) || freeze > 0) return 'ignored';
     return undefined;
   };
